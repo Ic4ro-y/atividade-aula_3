@@ -78,3 +78,17 @@ comDescontos
   .forEach(p => {
     console.log(`${p.nome}: R$ ${p.preco} → R$ ${p.precoFinal.toFixed(2)} (${p.desconto}% off)`);
   });
+
+
+  
+  // =====================
+// EXERCÍCIO 5
+// =====================
+
+function produtoMaisCaro(produtos) {
+  return produtos.reduce((maior, p) => p.preco > maior.preco ? p : maior);
+}
+
+console.log("\n=== EXERCÍCIO 5 ===");
+const maisCaro = produtoMaisCaro(produtos);
+console.log(`Produto mais caro: ${maisCaro.nome} - R$ ${maisCaro.preco}`);
