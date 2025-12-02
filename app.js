@@ -167,3 +167,45 @@ console.log("Top 3 produtos mais caros:");
 top3.forEach((p, i) => {
   console.log(`${i + 1}º - ${p.nome}: R$ ${p.preco}`);
 });
+
+
+
+// =====================
+// EXERCÍCIO 10 (DESAFIO)
+// =====================
+
+function estatisticasEstoque(produtos) {
+  const totalProdutos = produtos.length;
+  const totalEmEstoque = produtos.filter(p => p.estoque > 0).length;
+  const totalEmFalta = produtos.filter(p => p.estoque === 0).length;
+  const valorTotal = valorTotalEstoque(produtos);
+  const precoMedio = produtos.reduce((s, p) => s + p.preco, 0) / produtos.length;
+
+  const produtoMaisCaroObj = produtoMaisCaro(produtos);
+  const produtoMaisBaratoObj = produtos.reduce((menor, p) => p.preco < menor.preco ? p : menor);
+
+  const categorias = [...new Set(produtos.map(p => p.categoria))];
+
+  return {
+    totalProdutos,
+    totalEmEstoque,
+    totalEmFalta,
+    valorTotal,
+    precoMedio,
+    produtoMaisCaro: produtoMaisCaroObj,
+    produtoMaisBarato: produtoMaisBaratoObj,
+    categorias
+  };
+}
+
+console.log("\n=== EXERCÍCIO 10 (DESAFIO) ===");
+const stats = estatisticasEstoque(produtos);
+console.log("Estatísticas do Estoque:");
+console.log(`Total de produtos: ${stats.totalProdutos}`);
+console.log(`Produtos em estoque: ${stats.totalEmEstoque}`);
+console.log(`Produtos em falta: ${stats.totalEmFalta}`);
+console.log(`Valor total: R$ ${stats.valorTotal.toFixed(2)}`);
+console.log(`Preço médio: R$ ${stats.precoMedio.toFixed(2)}`);
+console.log(`Mais caro: ${stats.produtoMaisCaro.nome} (R$ ${stats.produtoMaisCaro.preco})`);
+console.log(`Mais barato: ${stats.produtoMaisBarato.nome} (R$ ${stats.produtoMaisBarato.preco})`);
+console.log(`Categorias: ${stats.categorias.join(", ")}`);
