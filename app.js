@@ -12,6 +12,7 @@ const produtos = [
 ];
 
 
+
 // =====================
 // EXERCÍCIO 1
 // =====================
@@ -55,3 +56,25 @@ function valorTotalEstoque(produtos) {
 console.log("\n=== EXERCÍCIO 3 ===");
 const total = valorTotalEstoque(produtos);
 console.log(`Valor total do estoque: R$ ${total.toFixed(2)}`);
+
+
+
+// =====================
+// EXERCÍCIO 4
+// =====================
+
+function aplicarDescontos(produtos) {
+  return produtos.map(p => ({
+    ...p,
+    precoFinal: p.preco - (p.preco * p.desconto / 100)
+  }));
+}
+
+console.log("\n=== EXERCÍCIO 4 ===");
+const comDescontos = aplicarDescontos(produtos);
+console.log("Produtos com desconto:");
+comDescontos
+  .filter(p => p.desconto > 0)
+  .forEach(p => {
+    console.log(`${p.nome}: R$ ${p.preco} → R$ ${p.precoFinal.toFixed(2)} (${p.desconto}% off)`);
+  });
