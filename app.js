@@ -24,3 +24,20 @@ console.log("=== EXERCÍCIO 1 ===");
 const eletronicos = filtrarPorCategoria(produtos, "eletrônicos");
 console.log(`Eletrônicos encontrados: ${eletronicos.length}`);
 console.log(eletronicos.map(p => p.nome));
+
+
+
+// =====================
+// EXERCÍCIO 2
+// =====================
+
+function produtosDisponiveis(produtos) {
+  return produtos.filter(p => p.estoque > 0);
+}
+
+console.log("\n=== EXERCÍCIO 2 ===");
+const disponiveis = produtosDisponiveis(produtos);
+console.log(`Produtos disponíveis: ${disponiveis.length}`);
+console.log("Produtos em falta:");
+const emFalta = produtos.filter(p => p.estoque === 0);
+console.log(emFalta.map(p => p.nome));
