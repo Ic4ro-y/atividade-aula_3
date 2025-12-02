@@ -122,3 +122,29 @@ console.log("\n=== EXERCÍCIO 7 ===");
 const carosDisponiveis = produtosCarosDisponiveis(produtos);
 console.log(`Produtos acima de R$ 300 em estoque: ${carosDisponiveis.length}`);
 console.log(carosDisponiveis.map(p => `${p.nome} (R$ ${p.preco})`));
+
+
+
+// =====================
+// EXERCÍCIO 8
+// =====================
+
+function mediaPrecoPorCategoria(produtos) {
+  const categorias = [...new Set(produtos.map(p => p.categoria))];
+
+  const resultado = {};
+
+  categorias.forEach(cat => {
+    const itens = produtos.filter(p => p.categoria === cat);
+    const media = itens.reduce((s, p) => s + p.preco, 0) / itens.length;
+    resultado[cat] = media;
+  });
+
+  return resultado;
+}
+
+console.log("\n=== EXERCÍCIO 8 ===");
+const medias = mediaPrecoPorCategoria(produtos);
+Object.entries(medias).forEach(([categoria, media]) => {
+  console.log(`Preço médio - ${categoria}: R$ ${media.toFixed(2)}`);
+});
