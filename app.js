@@ -107,3 +107,18 @@ console.log("\n=== EXERCÍCIO 6 ===");
 const nomes = listarNomes(produtos);
 console.log("Lista de produtos:");
 nomes.forEach((nome, i) => console.log(`${i + 1}. ${nome}`));
+
+
+
+// =====================
+// EXERCÍCIO 7
+// =====================
+
+function produtosCarosDisponiveis(produtos) {
+  return produtos.filter(p => p.preco > 300 && p.estoque > 0);
+}
+
+console.log("\n=== EXERCÍCIO 7 ===");
+const carosDisponiveis = produtosCarosDisponiveis(produtos);
+console.log(`Produtos acima de R$ 300 em estoque: ${carosDisponiveis.length}`);
+console.log(carosDisponiveis.map(p => `${p.nome} (R$ ${p.preco})`));
