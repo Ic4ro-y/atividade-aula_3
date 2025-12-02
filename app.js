@@ -80,7 +80,7 @@ comDescontos
   });
 
 
-  
+
   // =====================
 // EXERCÍCIO 5
 // =====================
@@ -92,3 +92,18 @@ function produtoMaisCaro(produtos) {
 console.log("\n=== EXERCÍCIO 5 ===");
 const maisCaro = produtoMaisCaro(produtos);
 console.log(`Produto mais caro: ${maisCaro.nome} - R$ ${maisCaro.preco}`);
+
+
+
+// =====================
+// EXERCÍCIO 6
+// =====================
+
+function listarNomes(produtos) {
+  return produtos.map(p => p.nome);
+}
+
+console.log("\n=== EXERCÍCIO 6 ===");
+const nomes = listarNomes(produtos);
+console.log("Lista de produtos:");
+nomes.forEach((nome, i) => console.log(`${i + 1}. ${nome}`));
