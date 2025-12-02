@@ -148,3 +148,22 @@ const medias = mediaPrecoPorCategoria(produtos);
 Object.entries(medias).forEach(([categoria, media]) => {
   console.log(`Preço médio - ${categoria}: R$ ${media.toFixed(2)}`);
 });
+
+
+
+// =====================
+// EXERCÍCIO 9
+// =====================
+
+function top3MaisCaros(produtos) {
+  return [...produtos]
+    .sort((a, b) => b.preco - a.preco)
+    .slice(0, 3);
+}
+
+console.log("\n=== EXERCÍCIO 9 ===");
+const top3 = top3MaisCaros(produtos);
+console.log("Top 3 produtos mais caros:");
+top3.forEach((p, i) => {
+  console.log(`${i + 1}º - ${p.nome}: R$ ${p.preco}`);
+});
