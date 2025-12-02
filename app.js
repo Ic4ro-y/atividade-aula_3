@@ -209,3 +209,21 @@ console.log(`Preço médio: R$ ${stats.precoMedio.toFixed(2)}`);
 console.log(`Mais caro: ${stats.produtoMaisCaro.nome} (R$ ${stats.produtoMaisCaro.preco})`);
 console.log(`Mais barato: ${stats.produtoMaisBarato.nome} (R$ ${stats.produtoMaisBarato.preco})`);
 console.log(`Categorias: ${stats.categorias.join(", ")}`);
+
+
+
+// =====================
+// EXERCÍCIO 11 (BÔNUS)
+// =====================
+
+function buscarProduto(produtos, termo) {
+  const busca = termo.toLowerCase();
+  return produtos.filter(p => p.nome.toLowerCase().includes(busca));
+}
+
+console.log("\n=== EXERCÍCIO 11 (BÔNUS) ===");
+console.log("Buscar 'gamer':");
+console.log(buscarProduto(produtos, "gamer").map(p => p.nome));
+
+console.log("\nBuscar 'monitor':");
+console.log(buscarProduto(produtos, "monitor").map(p => p.nome));
