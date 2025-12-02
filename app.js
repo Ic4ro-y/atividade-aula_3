@@ -41,3 +41,17 @@ console.log(`Produtos disponíveis: ${disponiveis.length}`);
 console.log("Produtos em falta:");
 const emFalta = produtos.filter(p => p.estoque === 0);
 console.log(emFalta.map(p => p.nome));
+
+
+
+// =====================
+// EXERCÍCIO 3
+// =====================
+
+function valorTotalEstoque(produtos) {
+  return produtos.reduce((total, p) => total + p.preco * p.estoque, 0);
+}
+
+console.log("\n=== EXERCÍCIO 3 ===");
+const total = valorTotalEstoque(produtos);
+console.log(`Valor total do estoque: R$ ${total.toFixed(2)}`);
