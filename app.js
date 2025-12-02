@@ -227,3 +227,24 @@ console.log(buscarProduto(produtos, "gamer").map(p => p.nome));
 
 console.log("\nBuscar 'monitor':");
 console.log(buscarProduto(produtos, "monitor").map(p => p.nome));
+
+
+
+// =====================
+// EXERCÍCIO 12 (BÔNUS)
+// =====================
+
+function agruparPorCategoria(produtos) {
+  return produtos.reduce((acc, p) => {
+    if (!acc[p.categoria]) acc[p.categoria] = [];
+    acc[p.categoria].push(p);
+    return acc;
+  }, {});
+}
+
+console.log("\n=== EXERCÍCIO 12 (BÔNUS) ===");
+const agrupados = agruparPorCategoria(produtos);
+Object.entries(agrupados).forEach(([categoria, prods]) => {
+  console.log(`\n${categoria.toUpperCase()} (${prods.length} produtos):`);
+  prods.forEach(p => console.log(`  - ${p.nome}`));
+});
